@@ -23,6 +23,8 @@ internal static class UIAudit
         "settings.updates", "wheel.pdf-multiple", "editor.crop-image", "editor.annotate-image", "editor.frame-image"
     ];
     private static readonly string[] Appearances = ["light", "dark"];
+    // Windows-only extra appearance: requested explicitly with --appearance snow, so the shared default matrix stays the same on both platforms.
+    private static readonly string[] OptionalAppearances = ["snow"];
     private static readonly string[] Languages = ["en", "tr"];
     private const string RenderTechnique = "wpf-render-target-bitmap-own-window";
     private static readonly JsonSerializerOptions Json = new()
@@ -62,7 +64,7 @@ internal static class UIAudit
             output = Path.GetFullPath(output);
             Directory.CreateDirectory(output);
             ValidateFilter(requestedScenes, SceneIds, "scene");
-            ValidateFilter(requestedAppearances, Appearances, "appearance");
+            ValidateFilter(requestedAppearances, [.. Appearances, .. OptionalAppearances], "appearance");
             ValidateFilter(requestedLanguages, Languages, "language");
             Application.Current.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             Feedback.Enabled = false;
@@ -194,7 +196,7 @@ internal static class UIAudit
             capture.Checks["loadedAndArranged"] = ready;
             capture.Checks["privateLibrary"] = Path.GetFullPath(library.DirectoryPath).StartsWith(Path.GetFullPath(stateRoot) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
             capture.Checks["language"] = L10n.Language == capture.Language;
-            capture.Checks["appearance"] = Theme.Dark == (capture.Appearance == "dark");
+            capture.Checks["appearance"] = Theme.Dark == (capture.Appearance is "dark" or "snow") && Theme.Snow == (capture.Appearance == "snow");
             AssertActualScene(subject, owner, fixtures, capture);
             if (!ready) capture.Issues.Add("Scene did not reach loaded, arranged and artwork-ready state within 8 seconds.");
             subject.UpdateLayout();

@@ -36,6 +36,8 @@ Both audit commands accept these optional filters:
 --language en|tr|fr|both
 ```
 
+Windows also accepts `--appearance snow` for the optional Snow appearance; it is never part of the default matrix.
+
 Unknown scenes/options, empty selections, repeated scenes and invalid themes/languages fail. No filter means the complete matrix: **10 scenes × 2 appearances × 2 languages = 40 captures per platform**.
 
 | Scene ID | Production surface |

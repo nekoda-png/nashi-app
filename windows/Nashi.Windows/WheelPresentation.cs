@@ -9,7 +9,10 @@ internal static class WheelPresentation
     internal const double Diameter=320;
     internal static double StartAngle(int count)=>count==3?-180:-90;
     internal static Preferences Preferences{get;set;}=new();
-    internal static Brush Backdrop{get{var brush=Theme.Brush("Surface").Clone();brush.Opacity=Preferences.WheelFinish=="glass"?.95:1;return brush;}}
+    internal static Brush Backdrop{get{var brush=Theme.Snow?SnowBackdrop():Theme.Brush("Surface").Clone();brush.Opacity=Preferences.WheelFinish=="glass"?.95:1;return brush;}}
+    private static Brush SnowBackdrop(){var brush=new LinearGradientBrush{StartPoint=new(0,0),EndPoint=new(0,1)};brush.GradientStops.Add(new(Color.FromRgb(10,27,48),0));brush.GradientStops.Add(new(Color.FromRgb(18,51,83),.6));brush.GradientStops.Add(new(Color.FromRgb(31,82,120),1));return brush;}
+    /// The wheel canvas (540 × 540) with snow falling over it, clipped to the disc.
+    internal static UIElement WithSnow(Canvas canvas){var host=new Grid{Width=540,Height=540};host.Children.Add(canvas);host.Children.Add(new SnowLayer(30){Width=540,Height=540,Clip=new EllipseGeometry(new Point(270,270),265,265)});return host;}
     internal static double LabelRadius(int count,double half)=>count<=2?180:4*Math.Sin(half)*(Math.Pow(250,3)-Math.Pow(108,3))/(6*half*(250*250-108*108));
     // WPF wraps a word wider than its box between letters ("ANNOTAT / E"), so a caption only fits when every word does.
     internal static bool WordsFit(string text,double font,FontWeight weight,double width)=>text.Split(' ',StringSplitOptions.RemoveEmptyEntries).All(word=>WordWidth(word,font,weight)<=width);

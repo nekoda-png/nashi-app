@@ -47,7 +47,7 @@ public partial class App:Application
             try
             {
                 var index=Array.IndexOf(e.Args,"--ui-audit");
-                if(index+1>=e.Args.Length||e.Args[index+1].StartsWith("--"))throw new ArgumentException("Use --ui-audit OUTPUT [--scenes scene,...] [--appearance light|dark|both] [--language en|tr|both]");
+                if(index+1>=e.Args.Length||e.Args[index+1].StartsWith("--"))throw new ArgumentException("Use --ui-audit OUTPUT [--scenes scene,...] [--appearance light|dark|snow|both] [--language en|tr|both]");
                 string[]? scenes=null,appearances=null,languages=null;
                 for(var next=index+2;next<e.Args.Length;next+=2)
                 {

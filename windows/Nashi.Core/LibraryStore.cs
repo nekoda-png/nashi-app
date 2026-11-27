@@ -54,7 +54,7 @@ public sealed class LibraryStore
         query=query.Trim();
         return state.Entries.Where(e=>query.Length==0||AppLocalization.Matches(e.Action,query,language)||e.Paths.Any(p=>AppLocalization.Contains(Path.GetFileName(p),query,language)));
     }
-    private static string ValidAppearance(string? value)=>value is "light" or "dark"?value:"system";
+    private static string ValidAppearance(string? value)=>value is "light" or "dark" or "snow"?value:"system";
     private void Save(State next)
     {
         Directory.CreateDirectory(DirectoryPath);var temporary=FilePath+"."+Guid.NewGuid().ToString("N")+".tmp";

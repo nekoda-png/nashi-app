@@ -105,7 +105,7 @@ public sealed class FloatShelf:Window
     private void UpdateLabels(){count.Content=(IsExpanded?"⌃  ":"⌄  ")+L10n.Text(paths.Count==1?"1 item":$"{paths.Count} items");count.ToolTip=L10n.Text(IsExpanded?"Collapse Float":"Expand Float");status.Text=L10n.Text(files.SelectedItems.Count>0?$"{files.SelectedItems.Count} selected":"Space · Preview");Title=$"Float · {paths.Count} · Nashi";}
     private void Present()
     {
-        glass.Visibility=IsExpanded?Visibility.Visible:Visibility.Collapsed;glass.Background=new LinearGradientBrush(Theme.Dark?Color.FromArgb(248,42,49,34):Color.FromArgb(248,250,231,185),Theme.Dark?Color.FromArgb(248,26,39,30):Color.FromArgb(248,227,235,211),90);glass.SetResourceReference(Border.BorderBrushProperty,"Line");
+        glass.Visibility=IsExpanded?Visibility.Visible:Visibility.Collapsed;glass.Background=Theme.Snow?new LinearGradientBrush(Color.FromArgb(248,10,27,48),Color.FromArgb(248,31,82,120),90):new LinearGradientBrush(Theme.Dark?Color.FromArgb(248,42,49,34):Color.FromArgb(248,250,231,185),Theme.Dark?Color.FromArgb(248,26,39,30):Color.FromArgb(248,227,235,211),90);glass.SetResourceReference(Border.BorderBrushProperty,"Line");
         countPlate.Background=IsExpanded?Brushes.Transparent:Theme.Brush("Surface");
         root.RowDefinitions[0].Height=new(IsExpanded?140:136);header.Height=IsExpanded?140:136;root.RowDefinitions[2].Height=new(IsExpanded?22:0);
         files.Visibility=status.Visibility=close.Visibility=options.Visibility=IsExpanded?Visibility.Visible:Visibility.Collapsed;UpdateLabels();
